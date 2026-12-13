@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,3 +16,4 @@ jobs:
         with:
           name: coogram
           path: '**/build/outputs/apk/**/*.apk'
+        
