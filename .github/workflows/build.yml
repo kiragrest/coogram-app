@@ -11,9 +11,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Insert keys
+        run: |
+          F=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          sed -i "s/APP_ID = [0-9]*;/APP_ID = ${{ secrets.TG_API_ID }};/" $F
+          sed -i "s/APP_HASH = \"[^\"]*\"/APP_HASH = \"${{ secrets.TG_API_HASH }}\"/" $F
+          grep -n "APP_ID" $F
       - run: ./gradlew :TMessagesProj_App:assembleAfatRelease
       - uses: actions/upload-artifact@v4
         with:
           name: coogram
           path: '**/build/outputs/apk/**/*.apk'
-        
